@@ -33,16 +33,15 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 Abra http://localhost:8080
 
 ## Rodar com Supabase
-1. No Supabase, abra **SQL Editor** e rode `database/schema.sql`.
-2. Em **Connect > Session pooler**, copie host, usuário e senha.
-3. Defina as variáveis de ambiente e rode:
-```
-export SUPABASE_URL="jdbc:postgresql://aws-0-sa-east-1.pooler.supabase.com:5432/postgres?sslmode=require"
-export SUPABASE_USER="postgres.SEU_PROJETO"
-export SUPABASE_PASSWORD="sua_senha"
-mvn spring-boot:run
-```
-(No Windows PowerShell: `$env:SUPABASE_URL="..."`)
+1. No Supabase, rode `database/schema.sql` no **SQL Editor**.
+2. Copie `.env.example` para `.env` e preencha com os dados de **Connect > Session pooler**.
+3. Rode `mvn spring-boot:run`.
+
+O arquivo `.env` está no `.gitignore`, então a senha não vai para o repositório.
+
+## Deploy na Vercel
+O projeto usa o `Dockerfile` da raiz (Container Runtime). Na Vercel, configure as variáveis
+`SUPABASE_URL`, `SUPABASE_USER`, `SUPABASE_PASSWORD` e `PORT=8080`.
 
 ## Testes
 ```
