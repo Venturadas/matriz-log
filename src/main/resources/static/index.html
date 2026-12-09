@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriz Log · Frota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true"></span>
+      <strong>Matriz Log</strong>
+      <span class="marca-sub">Painel de frota</span>
+    </div>
+    <button class="btn btn-primario" id="btnNovo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Cadastrar caminhão
+    </button>
+  </header>
+
+  <main class="layout">
+
+    <!-- Busca e lista -->
+    <section class="coluna-lista">
+      <h1>Consulta rápida</h1>
+      <p class="sub">Pesquise por placa, marca, modelo, motorista ou empresa.</p>
+
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="busca" placeholder="Ex.: RTK4E21, Volvo, Edvaldo..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+
+      <div class="contadores" id="contadores"></div>
+
+      <ul class="lista" id="lista"></ul>
+    </section>
+
+    <!-- Ficha do caminhão selecionado -->
+    <section class="coluna-ficha" id="ficha">
+      <div class="vazio">
+        <div class="vazio-placa">
+          <span>BRASIL</span>
+          <b>___ ____</b>
+        </div>
+        <p>Selecione um caminhão na lista para ver a ficha completa.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Formulário de cadastro e edição -->
+  <dialog id="modalForm" class="modal">
+    <form id="form" novalidate>
+      <header class="modal-topo">
+        <h2 id="formTitulo">Cadastrar caminhão</h2>
+        <button type="button" class="btn-icone" data-fechar aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="modal-corpo">
+        <fieldset>
+          <legend>Veículo</legend>
+          <div class="grade">
+            <div class="campo"><label for="placa">Placa *</label><input id="placa" name="placa" maxlength="8" placeholder="ABC1D23"><small></small></div>
+            <div class="campo"><label for="marca">Marca *</label><input id="marca" name="marca" placeholder="Volvo"><small></small></div>
+            <div class="campo"><label for="modelo">Modelo *</label><input id="modelo" name="modelo" placeholder="FH 540"><small></small></div>
+            <div class="campo"><label for="ano">Ano</label><input id="ano" name="ano" type="number" min="1950" max="2100"><small></small></div>
+            <div class="campo"><label for="cor">Cor</label><input id="cor" name="cor"><small></small></div>
+            <div class="campo"><label for="eixos">Eixos *</label><input id="eixos" name="eixos" type="number" min="2" max="9"><small></small></div>
+            <div class="campo"><label for="km">KM rodados</label><input id="km" name="km" type="number" min="0"><small></small></div>
+            <div class="campo"><label for="tipoCarga">Tipo de carga</label>
+              <select id="tipoCarga" name="tipoCarga">
+                <option value="">Selecione</option>
+                <option>Carga seca</option><option>Contêiner</option><option>Granel sólido</option>
+                <option>Granel líquido</option><option>Combustível</option><option>Frigorificada</option>
+              </select><small></small></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Operação</legend>
+          <div class="grade">
+            <div class="campo"><label for="motorista">Motorista *</label><input id="motorista" name="motorista"><small></small></div>
+            <div class="campo"><label for="empresa">Empresa *</label><input id="empresa" name="empresa"><small></small></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Documentação</legend>
+          <div class="grade">
+            <div class="campo"><label for="licenciamento">Vencimento do licenciamento</label><input id="licenciamento" name="licenciamento" type="date"><small></small></div>
+            <div class="campo campo-check">
+              <label class="check"><input type="checkbox" name="documentacaoOk"> Documentação em dia</label>
+              <label class="check"><input type="checkbox" name="bloqueado"> Caminhão bloqueado</label>
+            </div>
+            <div class="campo campo-largo"><label for="observacoes">Observações</label><textarea id="observacoes" name="observacoes" rows="2" maxlength="255"></textarea><small></small></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <footer class="modal-rodape">
+        <p class="erro-geral" id="erroGeral"></p>
+        <button type="button" class="btn btn-fantasma" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primario" id="btnSalvar">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmação de remoção -->
+  <dialog id="modalRemover" class="modal modal-pequeno">
+    <div class="modal-corpo">
+      <h2>Remover caminhão?</h2>
+      <p>O cadastro da placa <strong id="placaRemover"></strong> será apagado. Essa ação não pode ser desfeita.</p>
+    </div>
+    <footer class="modal-rodape">
+      <button type="button" class="btn btn-fantasma" data-fechar>Cancelar</button>
+      <button type="button" class="btn btn-perigo" id="btnConfirmarRemover">Remover</button>
+    </footer>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
