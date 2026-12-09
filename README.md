@@ -39,9 +39,10 @@ Abra http://localhost:8080
 
 O arquivo `.env` está no `.gitignore`, então a senha não vai para o repositório.
 
-## Deploy na Vercel
-O projeto usa o `Dockerfile` da raiz (Container Runtime). Na Vercel, configure as variáveis
-`SUPABASE_URL`, `SUPABASE_USER`, `SUPABASE_PASSWORD` e `PORT=8080`.
+## Deploy no Render
+O projeto roda no Render como Web Service Docker, usando o `Dockerfile` da raiz.
+Configure as variáveis `SUPABASE_URL`, `SUPABASE_USER` e `SUPABASE_PASSWORD` no serviço.
+O Render define a porta pela variável `PORT`.
 
 ## Testes
 ```
