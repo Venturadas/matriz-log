@@ -10,5 +10,7 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-EXPOSE 8080
-CMD ["java", "-XX:MaxRAMPercentage=75", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]
+
+# Ajustes para o plano gratuito do Render (512 MB de memória):
+# limita o uso de RAM, usa um coletor de lixo leve e acelera a inicialização
+CMD ["java", "-XX:MaxRAMPercentage=75", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]
