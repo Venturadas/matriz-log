@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# "Despertador" do Supabase
+# O plano grátis do Supabase pausa o projeto se o banco passar 7 dias sem acesso.
+# Este workflow chama a API do site todo dia; a API consulta a tabela caminhoes,
+# então o banco recebe um acesso diário e nunca é pausado.
+# O Render grátis continua dormindo entre os acessos (isso é esperado).
+# Custo: ~1 a 2 minutos por mês dos 2.000 grátis do GitHub Actions.
+# ---------------------------------------------------------------------------
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todo dia às 08:17 (horário de Brasília = 11:17 UTC)
+  workflow_dispatch:         # permite rodar na mão: aba Actions → Run workflow
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    steps:
+      # O Render grátis pode levar ~1 minuto para acordar, por isso:
+      # --max-time 120 espera até 2 minutos por resposta e
+      # --retry tenta de novo (até 3 vezes) se o servidor ainda estiver subindo.
+      - name: Consultar a API de caminhões
+        run: |
+          curl --fail --silent --show-error --output /dev/null \
+            --max-time 120 --retry 3 --retry-delay 30 --retry-all-errors \
+            "https://matriz-log.onrender.com/api/caminhoes"
+          echo "API respondeu: Supabase acessado com sucesso."
